@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kriptografi Klasik</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <line x1="16" y1="14" x2="16" y2="18"></line>
+                    <path d="M16 10h.01"></path>
+                    <path d="M12 10h.01"></path>
+                    <path d="M8 10h.01"></path>
+                    <path d="M12 14h.01"></path>
+                    <path d="M8 14h.01"></path>
+                    <path d="M12 18h.01"></path>
+                    <path d="M8 18h.01"></path>
+                </svg>
+            </div>
+            <span>Kalkulator Kriptografi Klasik</span>
+        </div>
+        <div class="badge">Web Based</div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('vigenere')">Vigenere</button>
+        <button class="tab-btn" onclick="switchTab('affine')">Affine</button>
+        <button class="tab-btn" onclick="switchTab('playfair')">Playfair</button>
+        <button class="tab-btn" onclick="switchTab('hill')">Hill</button>
+        <button class="tab-btn" onclick="switchTab('enigma')">Enigma</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Vigenere Tab -->
+        <div id="vigenere-tab" class="tab-content">
+            <div class="grid-2">
+                <!-- Left Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg></span>
+                            Vigenere Cipher
+                        </h2>
+                        <p class="card-description">Cipher substitusi polialfabetik menggunakan kunci berulang (26 huruf
+                            alfabet)</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3L15.5 7.5z">
+                                        </path>
+                                    </svg></span>
+                                Kunci
+                            </label>
+                            <input type="text" id="vigenere-key" placeholder="Masukkan kunci (contoh: KEY)">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Plaintext</label>
+                            <textarea id="vigenere-plaintext" placeholder="Masukkan plaintext..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="vigenereEncrypt()"
+                                style="background: var(--emerald);">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg></span> Enkripsi
+                            </button>
+                            <button class="btn btn-white" onclick="vigenereDecrypt()">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                                    </svg></span> Dekripsi
+                            </button>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="form-label" style="margin-bottom: 0;">Ciphertext</label>
+                                <button class="btn btn-ghost btn-sm" onclick="copyToClipboard('vigenere-result')">
+                                    <span id="vigenere-copy-icon"
+                                        style="display: flex; align-items: center; justify-content: center;"><svg
+                                            style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                            </path>
+                                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                        </svg></span>
+                                </button>
+                            </div>
+                            <textarea id="vigenere-result" readonly class="font-mono text-emerald"
+                                style="min-height: 120px; background: rgba(16, 185, 129, 0.05);"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title text-amber">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg></span>
+                            Penjelasan Algoritma
+                        </h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-box"
+                            style="border-left: 3px solid var(--emerald); background: rgba(15, 23, 42, 0.5);">
+                            <p style="font-style: italic; color: var(--text-secondary);">"Pada dasarnya, setiap enkripsi
+                                huruf plainteks p adalah Caesar cipher dengan kunci k yang berbeda-beda."</p>
+                        </div>
+
+                        <div class="algorithm-box">
+                            <h4 class="algorithm-title">Enkripsi:</h4>
+                            <div class="code-block"
+                                style="background: rgba(30, 41, 59, 0.8); color: var(--text-primary); border: 1px solid var(--border-color);">
+                                c = E(p) = (p + k) mod 26
+                            </div>
+                            <div class="example-text" style="color: var(--text-secondary); margin-top: 0.75rem;">
+                                <div>P = THISPLAINTEXT</div>
+                                <div>K = SONYSONYSONYS</div>
+                                <div class="highlight" style="color: var(--emerald); font-size: 0.7rem;">→ (t + s) mod
+                                    26 = (19 + 18) mod 26 = 11 (L)</div>
+                                <div class="highlight" style="color: var(--emerald); font-size: 0.7rem;">→ (h + o) mod
+                                    26 = (7 + 14) mod 26 = 21 (V)</div>
+                                <div class="font-bold" style="color: var(--text-primary); margin-top: 0.25rem;">C =
+                                    LVVQHZNGFHRVL</div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-box" style="margin-top: 1rem;">
+                            <h4 class="algorithm-title">Dekripsi:</h4>
+                            <div class="code-block"
+                                style="background: rgba(30, 41, 59, 0.8); color: var(--text-primary); border: 1px solid var(--border-color);">
+                                p = D(c) = (c - k) mod 26
+                            </div>
+                            <div class="example-text" style="color: var(--text-secondary); margin-top: 0.75rem;">
+                                <div>C = LVVQHZNGFHRVL</div>
+                                <div>K = SONYSONYSONYS</div>
+                                <div class="highlight-blue" style="color: #60a5fa; font-size: 0.7rem;">→ (l - s) mod 26
+                                    = (11 - 18) mod 26 = 19 (t)</div>
+                                <div class="highlight-blue" style="color: #60a5fa; font-size: 0.7rem;">→ (v - o) mod 26
+                                    = (21 - 14) mod 26 = 7 (h)</div>
+                                <div class="font-bold" style="color: var(--text-primary); margin-top: 0.25rem;">P =
+                                    THISPLAINTEXT</div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info"
+                            style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <span style="flex-shrink: 0; display: flex; align-items: center;"><svg
+                                    style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg></span>
+                            <p style="margin: 0; color: #60a5fa; font-size: 0.75rem;">Kunci diulang secara berkala
+                                (periodik) untuk mencocokkan panjang plaintext.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="affine-tab" class="tab-content hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg></span>
+                            Affine Cipher
+                        </h2>
+                        <p class="card-description">Cipher substitusi monoalfabetik menggunakan fungsi matematika linear
+                        </p>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid-2" style="gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="font-mono text-emerald">a</span>
+                                    <span class="text-xs" style="color: var(--text-secondary);">(coprime dengan
+                                        26)</span>
+                                </label>
+                                <select id="affine-a">
+                                    <option value="1">1</option>
+                                    <option value="3">3</option>
+                                    <option value="5" selected>5</option>
+                                    <option value="7">7</option>
+                                    <option value="9">9</option>
+                                    <option value="11">11</option>
+                                    <option value="15">15</option>
+                                    <option value="17">17</option>
+                                    <option value="19">19</option>
+                                    <option value="21">21</option>
+                                    <option value="23">23</option>
+                                    <option value="25">25</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="font-mono text-emerald">b</span>
+                                    <span class="text-xs" style="color: var(--text-secondary);">(0-25)</span>
+                                </label>
+                                <input type="number" id="affine-b" min="0" max="25" value="8">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Plaintext</label>
+                            <textarea id="affine-plaintext" placeholder="Masukkan plaintext..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="affineEncrypt()"
+                                style="background: var(--emerald);">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg></span> Enkripsi
+                            </button>
+                            <button class="btn btn-white" onclick="affineDecrypt()">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                                    </svg></span> Dekripsi
+                            </button>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="form-label" style="margin-bottom: 0;">Ciphertext</label>
+                                <button class="btn btn-ghost btn-sm" onclick="copyToClipboard('affine-result')">
+                                    <span id="affine-copy-icon"
+                                        style="display: flex; align-items: center; justify-content: center;"><svg
+                                            style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                            </path>
+                                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                        </svg></span>
+                                </button>
+                            </div>
+                            <textarea id="affine-result" readonly class="font-mono text-emerald"
+                                style="min-height: 120px; background: rgba(16, 185, 129, 0.05);"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title text-amber">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg></span>
+                            Penjelasan Algoritma
+                        </h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-box" style="background: rgba(15, 23, 42, 0.5);">
+                            <p style="font-style: italic; color: var(--text-secondary);">"Perluasan dari Caesar cipher"
+                            </p>
+                        </div>
+
+                        <div class="algorithm-box">
+                            <h4 class="algorithm-title">Rumus:</h4>
+                            <div class="code-block"
+                                style="background: rgba(30, 41, 59, 0.8); color: var(--text-primary); border: 1px solid var(--border-color); margin-bottom: 0.5rem;">
+                                Enkripsi: C = (aP + b) mod 26
+                            </div>
+                            <div class="code-block"
+                                style="background: rgba(30, 41, 59, 0.8); color: var(--text-primary); border: 1px solid var(--border-color); margin-bottom: 0.5rem;">
+                                Dekripsi: P = a<sup>-1</sup>(C - b) mod 26
+                            </div>
+                            <p class="text-xs font-mono" style="color: var(--text-secondary); margin-top: 0.5rem;">
+                                Kunci: a dan b</p>
+                        </div>
+
+                        <div class="algorithm-box">
+                            <h4 class="algorithm-title">Keterangan:</h4>
+                            <ul class="text-xs space-y-2"
+                                style="color: var(--text-secondary); font-family: 'Courier New', monospace; list-style: none; padding-left: 0.5rem;">
+                                <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                                    <span style="color: var(--emerald); font-weight: bold; flex-shrink: 0;">•</span>
+                                    <span>n adalah ukuran alfabet</span>
+                                </li>
+                                <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                                    <span style="color: var(--emerald); font-weight: bold; flex-shrink: 0;">•</span>
+                                    <span>a bilangan bulat yang relatif prima dengan n</span>
+                                </li>
+                                <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                                    <span style="color: var(--emerald); font-weight: bold; flex-shrink: 0;">•</span>
+                                    <span>b adalah jumlah pergeseran</span>
+                                </li>
+                                <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                                    <span style="color: var(--emerald); font-weight: bold; flex-shrink: 0;">•</span>
+                                    <span>Caesar cipher adalah khusus dari affine cipher dengan m = 1</span>
+                                </li>
+                                <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                                    <span style="color: var(--emerald); font-weight: bold; flex-shrink: 0;">•</span>
+                                    <span>a<sup>-1</sup> adalah inversi a (mod n), yaitu a · a<sup>-1</sup> ≡ 1 (mod
+                                        n)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="algorithm-box">
+                            <h4 class="algorithm-title">Contoh:</h4>
+                            <div class="example-text" style="color: var(--text-secondary);">
+                                <div>P = kripto (10, 17, 8, 15, 19, 14)</div>
+                                <div>K = (a=7, b=10)</div>
+                                <div class="highlight font-bold" style="color: var(--emerald); margin-top: 0.25rem;">C =
+                                    CZOLNE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="playfair-tab" class="tab-content hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg></span>
+                            Playfair Cipher
+                        </h2>
+                        <p class="card-description">Cipher digraf menggunakan matriks 5x5 (I=J, 26 huruf alfabet)</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3L15.5 7.5z">
+                                        </path>
+                                    </svg></span>
+                                Kunci
+                            </label>
+                            <input type="text" id="playfair-key" placeholder="Masukkan kunci (contoh: KEYWORD)"
+                                oninput="updatePlayfairMatrix()">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Matriks 5x5</label>
+                            <div style="display: flex; justify-content: center; width: 100%; margin: 1rem 0;">
+                                <div id="playfair-matrix" class="matrix-grid cols-5">
+                                    <!-- Matrix will be generated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Plaintext</label>
+                            <textarea id="playfair-plaintext" placeholder="Masukkan plaintext..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="playfairEncrypt()"
+                                style="background: var(--emerald);">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg></span> Enkripsi
+                            </button>
+                            <button class="btn btn-white" onclick="playfairDecrypt()">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                                    </svg></span> Dekripsi
+                            </button>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="form-label" style="margin-bottom: 0;">Ciphertext</label>
+                                <button class="btn btn-ghost btn-sm" onclick="copyToClipboard('playfair-result')">
+                                    <span id="playfair-copy-icon"
+                                        style="display: flex; align-items: center; justify-content: center;"><svg
+                                            style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                            </path>
+                                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                        </svg></span>
+                                </button>
+                            </div>
+                            <textarea id="playfair-result" readonly class="font-mono text-emerald"
+                                style="min-height: 120px; background: rgba(16, 185, 129, 0.05);"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title text-amber">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg></span>
+                            Penjelasan Algoritma
+                        </h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-box" style="background: rgba(15, 23, 42, 0.5);">
+                            <p style="font-style: normal; color: var(--text-secondary); line-height: 1.6;">Cipher ini
+                                mengenkripsi pasangan huruf (bigram), bukan huruf tunggal seperti pada cipher klasik
+                                lainnya. Kunci kriptografinya 26 buah huruf yang disusun di dalam bujursangkar 5x5.</p>
+                        </div>
+
+                        <h4 class="algorithm-title"
+                            style="color: var(--emerald); font-weight: 600; margin-top: 1.5rem;">Algoritma Enkripsi:
+                        </h4>
+                        <div class="rule-list">
+                            <div class="rule-item">
+                                <span class="rule-badge">Baris Sama</span>
+                                <p class="rule-text">Tiap huruf diganti dengan huruf di kanannya (bersifat siklik).</p>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-badge">Kolom Sama</span>
+                                <p class="rule-text">Tiap huruf diganti dengan huruf di bawahnya (bersifat siklik).</p>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-badge">Lainnya</span>
+                                <p class="rule-text">Huruf pertama diganti dengan perpotongan baris huruf pertama &
+                                    kolom huruf kedua. Huruf kedua diganti dengan titik sudut keempat dari persegi
+                                    panjang.</p>
+                            </div>
+                        </div>
+
+                        <div class="separator" style="margin: 2rem 0;"></div>
+
+                        <div class="space-y-4">
+                            <h4 class="algorithm-title"
+                                style="color: var(--emerald); display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="width: 1.25rem; height: 1.25rem;"><svg viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10 9 9 9 8 9"></polyline>
+                                    </svg></span>
+                                Contoh Kasus:
+                            </h4>
+                            <div class="example-text"
+                                style="background: rgba(15, 23, 42, 0.7); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color); font-family: 'Courier New', monospace; font-size: 0.75rem; position: relative; overflow: hidden;">
+                                <div
+                                    style="display: grid; grid-template-columns: 80px 1fr; gap: 0.5rem; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Plaintext</span>
+                                    <span style="color: var(--text-primary); font-weight: 700;">AUSTRALIA</span>
+
+                                    <span style="color: var(--text-secondary);">Bigram</span>
+                                    <span style="color: var(--text-primary);">AU ST RA LI AQ</span>
+                                </div>
+                                <div
+                                    style="color: #60a5fa; font-size: 0.7rem; font-style: italic; margin-bottom: 1.25rem; padding-left: 0.5rem; border-left: 2px solid #3b82f6;">
+                                    Bila jumlah ganjil, ditambah karakter Q untuk menggenapi.
+                                </div>
+
+                                <div
+                                    style="display: grid; grid-template-columns: 80px 1fr; gap: 0.5rem; margin-bottom: 1rem;">
+                                    <span style="color: var(--text-secondary);">Kunci</span>
+                                    <span style="color: var(--text-primary); font-weight: 700;">GADJAH</span>
+                                </div>
+
+                                <div class="grid-2"
+                                    style="gap: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px;">
+                                    <div class="space-y-1">
+                                        <div style="color: var(--text-secondary);">AU → <span
+                                                style="color: var(--emerald); font-weight: 700;">HR</span></div>
+                                        <div style="color: var(--text-secondary);">RA → <span
+                                                style="color: var(--emerald); font-weight: 700;">WC</span></div>
+                                        <div style="color: var(--text-secondary);">AQ → <span
+                                                style="color: var(--emerald); font-weight: 700;">GR</span></div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div style="color: var(--text-secondary);">ST → <span
+                                                style="color: var(--emerald); font-weight: 700;">TU</span></div>
+                                        <div style="color: var(--text-secondary);">LI → <span
+                                                style="color: var(--emerald); font-weight: 700;">OG</span></div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+                                    <span style="color: var(--text-secondary);">Hasil Akhir</span>
+                                    <span
+                                        style="color: var(--emerald); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em;">HR
+                                        TU WC OG GR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info"
+                            style="margin-top: 1.5rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <span style="flex-shrink: 0; display: flex; align-items: center;"><svg
+                                    style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg></span>
+                            <p style="margin: 0; color: #60a5fa; font-size: 0.75rem; line-height: 1.5;">Huruf I dan J
+                                dianggap sama. Karakter Q digunakan sebagai padding (penggenap) atau pemisah jika ada
+                                huruf yang sama berdampingan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hill-tab" class="tab-content hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg></span>
+                            Hill Cipher
+                        </h2>
+                        <p class="card-description">Cipher berbasis matriks menggunakan perkalian matriks mod 26</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label class="form-label">Ukuran Matriks</label>
+                            <div class="flex gap-2">
+                                <button class="btn btn-primary" id="hill-btn-2x2" onclick="setHillSize(2)"
+                                    style="flex: 0 1 auto; min-width: 60px; background: var(--emerald); color: white;">2x2</button>
+                                <button class="btn btn-white" id="hill-btn-3x3" onclick="setHillSize(3)"
+                                    style="flex: 0 1 auto; min-width: 60px; background: white; color: black;">3x3</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Matriks Kunci</label>
+                            <div style="display: flex; justify-content: flex-start; margin: 1rem 0;">
+                                <div id="hill-matrix-container" class="matrix-grid cols-2">
+                                    <input type="number" class="matrix-input" id="hill-0-0" value="2" min="0" max="25">
+                                    <input type="number" class="matrix-input" id="hill-0-1" value="3" min="0" max="25">
+                                    <input type="number" class="matrix-input" id="hill-1-0" value="1" min="0" max="25">
+                                    <input type="number" class="matrix-input" id="hill-1-1" value="4" min="0" max="25">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Plaintext</label>
+                            <textarea id="hill-plaintext"
+                                placeholder="Masukkan plaintext (panjang kelipatan 2)..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="hillEncrypt()" style="background: var(--emerald);">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg></span> Enkripsi
+                            </button>
+                            <button class="btn btn-white" onclick="hillDecrypt()">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                                    </svg></span> Dekripsi
+                            </button>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="form-label" style="margin-bottom: 0;">Ciphertext</label>
+                                <button class="btn btn-ghost btn-sm" onclick="copyToClipboard('hill-result')">
+                                    <span id="hill-copy-icon"
+                                        style="display: flex; align-items: center; justify-content: center;"><svg
+                                            style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                            </path>
+                                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                        </svg></span>
+                                </button>
+                            </div>
+                            <textarea id="hill-result" readonly class="font-mono text-emerald"
+                                style="min-height: 120px; background: rgba(16, 185, 129, 0.05);"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title text-amber">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg></span>
+                            Penjelasan Algoritma
+                        </h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="algorithm-box">
+                            <h4 class="algorithm-title">Rumus Enkripsi:</h4>
+                            <div class="code-block"
+                                style="background: rgba(30, 41, 59, 0.8); color: var(--text-primary); border: 1px solid var(--border-color);">
+                                C = K × P (mod 26)
+                            </div>
+                        </div>
+
+                        <div class="algorithm-box">
+                            <h4 class="algorithm-title">Rumus Dekripsi:</h4>
+                            <div class="code-block"
+                                style="background: rgba(30, 41, 59, 0.8); color: var(--text-primary); border: 1px solid var(--border-color);">
+                                P = K<sup>-1</sup> × C (mod 26)
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="algorithm-title" style="color: var(--emerald);">Keterangan:</h4>
+                            <ul class="text-sm space-y-1"
+                                style="color: var(--text-secondary); list-style: disc; padding-left: 1.5rem;">
+                                <li>K = Matriks kunci (2x2 atau 3x3)</li>
+                                <li>P = Vektor plaintext (dalam angka 0-25)</li>
+                                <li>C = Vektor ciphertext (dalam angka 0-25)</li>
+                                <li>K<sup>-1</sup> = Invers matriks K mod 26</li>
+                            </ul>
+                        </div>
+
+                        <div class="alert alert-amber"
+                            style="margin-top: 1.5rem; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); align-items: center;">
+                            <span style="flex-shrink: 0; display: flex; align-items: center;"><svg
+                                    style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg></span>
+                            <p style="margin: 0; color: #fbbf24; font-size: 0.75rem;">Matriks kunci harus memiliki
+                                determinan yang coprime dengan 26 (GCD(det, 26) = 1). Plaintext akan dipadding dengan
+                                'X' jika panjangnya tidak kelipatan ukuran matriks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enigma Tab -->
+        <div id="enigma-tab" class="tab-content hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg></span>
+                            Enigma Cipher
+                        </h2>
+                        <p class="card-description">Cipher substitusi dengan kunci yang berubah setiap saat (Rotor
+                            berputar)</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="form-label" style="margin-bottom: 0;">
+                                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path
+                                                d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3L15.5 7.5z">
+                                            </path>
+                                        </svg></span>
+                                    Kunci Substitusi (K0, K1, ...)
+                                </label>
+                                <button class="btn btn-white btn-sm" onclick="addEnigmaKey()"
+                                    style="color: var(--emerald); border: none;">
+                                    <span style="font-size: 1.2rem; margin-right: 0.25rem;">+</span> Tambah Kunci
+                                </button>
+                            </div>
+                            <div id="enigma-keys" class="key-list">
+                                <div class="key-item">
+                                    <div class="key-label">K0</div>
+                                    <input type="text" class="key-input" id="enigma-key-0"
+                                        placeholder="Kunci 0 (Contoh: QWERTY...)">
+                                    <button class="btn btn-ghost btn-danger btn-sm" onclick="removeEnigmaKey(this)">
+                                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path
+                                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                </path>
+                                            </svg></span>
+                                    </button>
+                                </div>
+                                <div class="key-item">
+                                    <div class="key-label">K1</div>
+                                    <input type="text" class="key-input" id="enigma-key-1"
+                                        placeholder="Kunci 1 (Contoh: QWERTY...)">
+                                    <button class="btn btn-ghost btn-danger btn-sm" onclick="removeEnigmaKey(this)">
+                                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path
+                                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                </path>
+                                            </svg></span>
+                                    </button>
+                                </div>
+                                <div class="key-item">
+                                    <div class="key-label">K2</div>
+                                    <input type="text" class="key-input" id="enigma-key-2"
+                                        placeholder="Kunci 2 (Contoh: QWERTY...)">
+                                    <button class="btn btn-ghost btn-danger btn-sm" onclick="removeEnigmaKey(this)">
+                                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path
+                                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                </path>
+                                            </svg></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label">Posisi Awal Rotor</label>
+                                <input type="number" id="enigma-initial-pos" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Posisi Akhir</label>
+                                <div id="enigma-final-pos" class="font-mono text-emerald"
+                                    style="height: 46px; display: flex; align-items: center; padding: 0 1rem; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(51, 65, 85, 0.8); border-radius: 8px;">
+                                    0</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Plaintext</label>
+                            <textarea id="enigma-plaintext" placeholder="Masukkan plaintext..."></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="enigmaEncrypt()"
+                                style="background: var(--emerald);">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg></span> Enkripsi
+                            </button>
+                            <button class="btn btn-white" onclick="enigmaDecrypt()">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                                    </svg></span> Dekripsi
+                            </button>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="form-label" style="margin-bottom: 0;">Ciphertext</label>
+                                <button class="btn btn-ghost btn-sm" onclick="copyToClipboard('enigma-result')">
+                                    <span id="enigma-copy-icon"
+                                        style="display: flex; align-items: center; justify-content: center;"><svg
+                                            style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                            </path>
+                                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                        </svg></span>
+                                </button>
+                            </div>
+                            <textarea id="enigma-result" readonly class="font-mono text-emerald"
+                                style="min-height: 100px; background: rgba(16, 185, 129, 0.05);"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title text-amber">
+                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg></span>
+                            Penjelasan Algoritma
+                        </h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="algorithm-box">
+                            <h4 class="algorithm-title">Ide Dasar:</h4>
+                            <p class="text-sm mb-2" style="color: var(--text-secondary);">
+                                Kunci berubah setiap saat dengan menggunakan rotor. Jika rotor memiliki n posisi, maka
+                                ia berputar:
+                            </p>
+                            <div class="code-block" style="color: var(--emerald);">
+                                0, 1, 2, ..., n-1, 0, 1, 2, ...
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="algorithm-title">Cara Kerja:</h4>
+                            <div
+                                style="background: rgba(15, 23, 42, 0.5); padding: 1rem; border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.5);">
+                                <ol class="text-xs space-y-2" style="color: var(--text-secondary); padding-left: 1rem;">
+                                    <li>Pilih jumlah rotor (kunci substitusi) yang akan digunakan.</li>
+                                    <li>Tentukan posisi awal rotor (default mulai dari K0).</li>
+                                    <li>Setiap karakter plaintext akan dienkripsi menggunakan kunci yang bersangkutan
+                                        (K0 untuk karakter 1, K1 untuk karakter 2, dst).</li>
+                                    <li>Rotor akan kembali ke posisi 0 setelah melewati kunci terakhir (modulo jumlah
+                                        kunci).</li>
+                                    <li>Untuk dekripsi, proses dilakukan dengan mencari karakter pada posisi yang sama
+                                        di alfabet standar.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" style="margin-top: 1.5rem; display: block;">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span style="flex-shrink: 0; display: flex; align-items: center;"><svg
+                                        style="width: 1.1rem; height: 1.1rem;" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                    </svg></span>
+                                <h4 style="color: #60a5fa; font-size: 0.875rem; margin: 0;">Catatan</h4>
+                            </div>
+                            <ul class="text-xs space-y-1 list-disc" style="color: #60a5fa; padding-left: 2rem;">
+                                <li>Kunci harus berisi urutan alfabet baru (substitusi).</li>
+                                <li>Jumlah kunci menentukan jumlah posisi rotor.</li>
+                                <li>Rotor akan kembali ke posisi 0 (K0) setelah mencapai kunci terakhir.</li>
+                            </ul>
+                        </div>
+
+                        <div class="alert alert-purple" style="margin-top: 1rem; align-items: center;">
+                            <span style="flex-shrink: 0; display: flex; align-items: center;"><svg
+                                    style="width: 1.2rem; height: 1.2rem;" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <polyline points="1 20 1 14 7 14"></polyline>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15">
+                                    </path>
+                                </svg></span>
+                            <p style="margin: 0;">Berbeda dengan Enigma asli yang simetris, model ini memerlukan proses
+                                dekripsi yang mencari indeks terbalik pada kunci yang bersangkutan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-icon">✓</span>
+        <span id="toast-message">Operation successful</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-info">
+            <span>Dimas Agus Saputra - 21120123120038</span>
+            <span>Kriptografi A</span>
+        </div>
+    </footer>
+
+    <script src="js/cipher.js"></script>
+</body>
+
+</html>
